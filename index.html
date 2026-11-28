@@ -406,6 +406,39 @@
     font-style: normal;
   }
 
+  /* BUILDING HISTORY */
+  .building-history {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+    gap: clamp(1.5rem, 5vw, 4rem);
+    align-items: start;
+    margin-top: clamp(3rem, 7vw, 6rem);
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    border: 1px solid rgba(200, 134, 58, 0.35);
+    border-radius: 2px;
+    background: var(--green-mid);
+  }
+
+  .building-history .section-eyebrow { color: var(--amber-light); }
+  .building-history .section-title { margin-bottom: 0.6rem; }
+  .building-history-copy p + p { margin-top: 1rem; }
+  .building-history-address,
+  .building-history-source { font-size: 0.82rem; }
+  .building-history-source a,
+  .building-history-link {
+    color: var(--amber-light);
+    text-underline-offset: 0.2em;
+  }
+  .building-history-link {
+    display: inline-block;
+    margin: 1rem 0 0 1rem;
+  }
+
+  @media (max-width: 600px) {
+    .building-history { grid-template-columns: minmax(0, 1fr); }
+    .building-history-link { display: block; margin-left: 0; }
+  }
+
   /* ABOUT */
   .about-grid {
     display: grid;
@@ -924,8 +957,22 @@
         <p>It's the kind of place where you settle in with a book, let the coffee arrive slowly, and forget what time it is. Mismatched furniture, Tiffany lamps, art on every surface, a fireplace in winter. A kitchen that takes its food seriously without taking itself too seriously.</p>
         <p>Come in. Stay a while.</p>
         <a href="#visit" class="btn-primary" style="margin-top: 1rem;">Find Us</a>
+        <a href="#building-history" class="building-history-link">Explore the building’s history</a>
       </div>
     </div>
+    <section class="building-history" id="building-history" aria-labelledby="building-history-title">
+      <div>
+        <p class="section-eyebrow">History of the Building</p>
+        <h2 class="section-title" id="building-history-title">Narollah, <em>built in 1912</em></h2>
+        <p class="building-history-address">248–250 St Georges Road, Fitzroy North</p>
+      </div>
+      <div class="building-history-copy">
+        <p>Before it was TinPot, this Edwardian corner building housed shops and homes. Look up from the street and you can still see the red brick, cream trim and upstairs window that projects out over the angled corner.</p>
+        <p>Number 250 housed a chemist for many years. The name above the shops is a local puzzle with a simple answer: ‘Narollah’ is ‘Halloran’ backwards, a nod to the O’Halloran chemist.</p>
+        <p>TinPot opened at No. 248 in 1993, when an antiques shop occupied No. 250. The café later took over the shop next door and now spans both addresses.</p>
+        <p class="building-history-source">Sources: <a href="https://fitzroyhistorysociety.org.au/">Fitzroy History Society’s <cite>Narollah</cite> Living History panel</a> and the <a href="https://planning-schemes.app.planning.vic.gov.au/static/incorporateddocs/C269yara/gazetted/City%20of%20Yarra%20Database%20of%20Heritage%20Significant%20Areas%20%28City%20of%20Yarra%2C%20September%202023%29.pdf">City of Yarra heritage database</a>.</p>
+      </div>
+    </section>
   </div>
 </section>
 
