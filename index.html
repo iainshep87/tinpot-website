@@ -144,14 +144,9 @@
   }
 
   .holiday-banner span { white-space: nowrap; }
-  .holiday-banner .holiday-booking { text-decoration: underline; text-underline-offset: 3px; }
-  .holiday-banner:hover { background: var(--amber-light); }
-  .holiday-banner:focus-visible { outline: 3px solid var(--cream-light); outline-offset: -5px; }
 
   @media (max-width: 600px) {
     .holiday-banner { gap: 0.1rem 0.4rem; padding: 0.65rem 1rem; }
-    .holiday-banner .holiday-separator { display: none; }
-    .holiday-banner .holiday-booking { flex-basis: 100%; }
   }
 
   /* NAV */
@@ -866,12 +861,12 @@
 <body>
 
 <header class="site-header">
-  <a class="holiday-banner" href="https://booking.tinpot.com.au/">
-    <span>Open Public Holiday</span><span class="holiday-separator" aria-hidden="true">·</span>
-    <span>Tuesday 3 November</span><span class="holiday-separator" aria-hidden="true">·</span>
-    <span>8:30am–4pm</span><span class="holiday-separator" aria-hidden="true">·</span>
-    <span class="holiday-booking">Click to make a booking</span>
-  </a>
+  <p class="holiday-banner">
+    <strong>TinPot holiday closures:</strong>
+    <span>Christmas Day (25 Dec),</span>
+    <span>Boxing Day (26 Dec) and</span>
+    <span>New Year’s Day (1 Jan).</span>
+  </p>
 <!-- NAV -->
 <nav>
   <a href="#" class="nav-logo">
