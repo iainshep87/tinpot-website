@@ -6,7 +6,7 @@
 
 <!-- Primary SEO -->
 <title>TinPot Café — Fitzroy North, Melbourne | Est. 1993</title>
-<meta name="description" content="TinPot Café is a long-standing neighbourhood café in Fitzroy North, Melbourne. Est. 1993. Breakfast, lunch, coffee, cocktails and more. Open Mon–Sat 8am–4pm, Sun 8:30am–4pm.">
+<meta name="description" content="TinPot Café is a long-standing neighbourhood café in Fitzroy North, Melbourne. Est. 1993. Breakfast, lunch, coffee, cocktails and more. Open daily; see our seasonal opening hours.">
 <meta name="keywords" content="TinPot Cafe, Fitzroy North cafe, Melbourne cafe, breakfast Fitzroy North, lunch Fitzroy North, coffee Melbourne, neighbourhood cafe Melbourne, best cafe Fitzroy, brunch Melbourne">
 <meta name="author" content="TinPot Café">
 <meta name="robots" content="index, follow">
@@ -72,6 +72,10 @@
       "opens": "08:30",
       "closes": "16:00"
     }
+  ],
+  "specialOpeningHoursSpecification": [
+    {"@type":"OpeningHoursSpecification","validFrom":"2027-01-01","validThrough":"2027-01-01","opens":"00:00","closes":"00:00"},
+    {"@type":"OpeningHoursSpecification","validFrom":"2027-01-02","validThrough":"2027-01-31","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:30","closes":"16:00"}
   ],
   "servesCuisine": ["Australian", "Italian", "Cafe"],
   "priceRange": "$$",
@@ -861,11 +865,11 @@
 <body>
 
 <header class="site-header">
-  <p class="holiday-banner">
-    <strong>TinPot holiday closures:</strong>
-    <span>Christmas Day (25 Dec),</span>
-    <span>Boxing Day (26 Dec) and</span>
-    <span>New Year’s Day (1 Jan).</span>
+  <p class="holiday-banner" id="january-hours-banner">
+    <strong>January 2027 hours:</strong>
+    <span>8:30am–4pm daily,</span>
+    <span>kitchen until 3:30pm.</span>
+    <span>Closed New Year’s Day (1 Jan).</span>
   </p>
 <!-- NAV -->
 <nav>
@@ -1217,6 +1221,14 @@
     <div class="info-grid">
       <div>
         <div class="hours-table">
+          <div class="hours-row" id="january-hours-row">
+            <span class="hours-day">January 2–31, 2027 · Daily</span>
+            <div style="text-align:right">
+              <div class="hours-time">8:30am – 4:00pm</div>
+              <div class="hours-note">Kitchen until 3:30pm · Closed 1 January</div>
+            </div>
+          </div>
+          <div id="regular-hours">
           <div class="hours-row">
             <span class="hours-day">Monday – Saturday</span>
             <div style="text-align:right">
@@ -1230,6 +1242,7 @@
               <div class="hours-time">8:30am – 4:00pm</div>
               <div class="hours-note">Kitchen until 3:30pm</div>
             </div>
+          </div>
           </div>
         </div>
         <div style="margin-top: 3rem;">
@@ -1350,6 +1363,15 @@
 </footer>
 
 <script>
+// Show date-specific January trading hours in Melbourne time, then restore regular hours automatically.
+const melbourneDate = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone:'Australia/Melbourne', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
+const localDay = melbourneDate.year+'-'+melbourneDate.month+'-'+melbourneDate.day;
+const isJanuary = localDay >= '2027-01-01' && localDay <= '2027-01-31';
+if (isJanuary) document.getElementById('regular-hours').style.display = 'none';
+if (localDay >= '2027-02-01') {
+  document.getElementById('january-hours-banner').style.display = 'none';
+  document.getElementById('january-hours-row').style.display = 'none';
+}
 // Keep anchors and the mobile menu below the header as the banner wraps or fonts load.
 const siteHeader = document.querySelector('.site-header');
 const updateHeaderHeight = () => document.documentElement.style.setProperty('--site-header-height', `${siteHeader.getBoundingClientRect().height}px`);
